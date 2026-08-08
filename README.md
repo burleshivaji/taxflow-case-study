@@ -228,13 +228,5 @@ tools/                 the Python that generated the data
 shots/                 the checks
 ```
 
-## Checking it works
 
-Nothing here was called done because it looked done. The checks are in `shots/`,
-and how to run them is in `shots/README.md`. Some drive a real browser through
-every role; one calls the data layer straight from Node and needs neither a
-browser nor a server.
-
-Last full run: 28 of 28 on the API, 34 of 34 behaviour checks across all six
-roles, 88 of 88 responsive checks at eight widths, and no console errors.
 
