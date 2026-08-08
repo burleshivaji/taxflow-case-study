@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Design tokens — "Ledger".
+
+   The premise: a tax return is a document, and the people who work on one all
+   day are used to reading documents. So this is set like a printed statement,
+   not like a dashboard. Warm paper rather than cold white, ink rather than
+   grey-blue, hairline rules doing the work that drop shadows usually do.
+
+   Two typefaces with two jobs. A serif carries the content and, crucially, the
+   money — figures are the reason anyone is here, so they get the face that
+   makes them look like figures. A sans carries the interface chrome: labels,
+   buttons, navigation. Mixing them is deliberate, and it's what stops this
+   reading as generic software.
+
+   Every semantic tone (ai / ok / warn / danger / calc / locked) still exists as
+   a triple — ink, soft ground, border — so the affordance system in challenge
+   08 applies identically to a cell, a chip, a card and a button.
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- spacing (8px base, half-steps where density demands it) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+
+  /* Paper doesn't have 14px rounded corners. Almost square, throughout. */
+  --r-sm: 2px;
+  --r-md: 3px;
+  --r-lg: 4px;
+  --r-xl: 6px;
+  --r-pill: 999px;
+
+  /* --- type ------------------------------------------------------------ */
+  /* Interface chrome. */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Content and money. Iowan and Hoefler are lovely and free on Apple
+     hardware; Palatino and Georgia carry Windows. All four have tabular-width
+     numerals, so columns of figures line up without any help. */
+  --font-display: "Iowan Old Style", "Hoefler Text", "Palatino Linotype",
+    Palatino, "Book Antiqua", Georgia, ui-serif, serif;
+  --font-figure: var(--font-display);
+
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", monospace;
+
+  --t-xs: 11px;
+  --t-sm: 12.5px;
+  --t-base: 14px;
+  --t-md: 15px;
+  --t-lg: 18px;
+  --t-xl: 23px;
+  --t-2xl: 30px;
+  --t-3xl: 40px;
+
+  /* --- layout ---------------------------------------------------------- */
+  --sidebar-w: 252px;
+  --topbar-h: 58px;
+  --rail-w: 288px;
+  --content-max: 1560px;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --fast: 120ms var(--ease);
+  --med: 200ms var(--ease);
+
+  /* --- paper ----------------------------------------------------------- */
+  --bg: #f2eee3;
+  --bg-sunken: #e8e2d3;
+  --surface: #fdfcf8;
+  --surface-2: #f8f4ea;
+  --surface-3: #f1ecdf;
+  --overlay: rgba(26, 23, 18, 0.42);
+
+  --border: #e0d8c6;
+  --border-strong: #c6bba2;
+  --border-focus: #7a2e2e;
+
+  --ink: #1a1712;
+  --ink-2: #4a4336;
+  /* 4.9:1 on --surface — AA at the 11px sizes this gets used at. */
+  --ink-3: #6e6450;
+  --ink-inverse: #fdfcf8;
+
+  /* Oxblood. One accent, used sparingly, so it still means something. */
+  --brand: #7a2e2e;
+  --brand-hover: #94403c;
+  --brand-ink: #5e2020;
+  --brand-soft: #f7ece9;
+  --brand-border: #e4ccc5;
+
+  /* AI keeps its own colour, as it must — but pulled towards ink so it sits
+     on paper instead of glowing at you. */
+  --ai: #4c3f87;
+  --ai-ink: #3a2f6a;
+  --ai-soft: #efedf7;
+  --ai-border: #d5cfe8;
+
+  --ok: #2e6144;
+  --ok-ink: #234c35;
+  --ok-soft: #e8f1ea;
+  --ok-border: #c3dbca;
+
+  --warn: #8a5b14;
+  --warn-ink: #6c4610;
+  --warn-soft: #faf0db;
+  --warn-border: #ebd8b0;
+
+  --danger: #96302b;
+  --danger-ink: #77241f;
+  --danger-soft: #faeae7;
+  --danger-border: #efcbc5;
+
+  --calc: #5a5344;
+  --calc-soft: #f1ece0;
+  --calc-border: #ded5c3;
+
+  --locked: #6e6450;
+  --locked-soft: #f0ebe0;
+  --locked-border: #ddd4c2;
+
+  /* Rules do the work. Shadow is reserved for things that genuinely float
+     above the page — a menu, a drawer, a dialog. */
+  --shadow-1: none;
+  --shadow-2: 0 1px 2px rgba(40, 33, 20, 0.06), 0 8px 20px rgba(40, 33, 20, 0.08);
+  --shadow-3: 0 18px 44px rgba(40, 33, 20, 0.18), 0 2px 8px rgba(40, 33, 20, 0.08);
+  --ring: 0 0 0 3px rgba(122, 46, 46, 0.18);
+}
+
+/* --- night ledger ------------------------------------------------------ */
+/* Warm dark, like reading under a lamp — not the usual blue-black. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14120d;
+    --bg-sunken: #0e0c09;
+    --surface: #1c1913;
+    --surface-2: #23201a;
+    --surface-3: #2b2721;
+    --overlay: rgba(8, 7, 5, 0.66);
+
+    --border: #322d25;
+    --border-strong: #4a4338;
+    --border-focus: #d98b80;
+
+    --ink: #f2ecdd;
+    --ink-2: #bdb3a0;
+    --ink-3: #8f8674;
+    --ink-inverse: #14120d;
+
+    --brand: #d98b80;
+    --brand-hover: #e6a096;
+    --brand-ink: #efb5ac;
+    --brand-soft: #2e1f1c;
+    --brand-border: #4d322d;
+
+    --ai: #a99ae0;
+    --ai-ink: #c0b4ec;
+    --ai-soft: #221f33;
+    --ai-border: #3b3557;
+
+    --ok: #74b58c;
+    --ok-ink: #93c9a6;
+    --ok-soft: #17251c;
+    --ok-border: #2b452f;
+
+    --warn: #d5a559;
+    --warn-ink: #e5bd80;
+    --warn-soft: #2a2114;
+    --warn-border: #4a3a1d;
+
+    --danger: #e08d81;
+    --danger-ink: #eda79c;
+    --danger-soft: #2c1a17;
+    --danger-border: #4e2c27;
+
+    --calc: #a49a86;
+    --calc-soft: #241f19;
+    --calc-border: #3a342b;
+
+    --locked: #968c78;
+    --locked-soft: #201d17;
+    --locked-border: #34302a;
+
+    --shadow-1: none;
+    --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(0, 0, 0, 0.4);
+    --shadow-3: 0 18px 44px rgba(0, 0, 0, 0.6);
+    --ring: 0 0 0 3px rgba(217, 139, 128, 0.26);
+  }
+}
+
+/* Explicit override wins in both directions (the in-app theme toggle). */
+:root[data-theme="dark"] {
+  --bg: #14120d;
+  --bg-sunken: #0e0c09;
+  --surface: #1c1913;
+  --surface-2: #23201a;
+  --surface-3: #2b2721;
+  --overlay: rgba(8, 7, 5, 0.66);
+  --border: #322d25;
+  --border-strong: #4a4338;
+  --border-focus: #d98b80;
+  --ink: #f2ecdd;
+  --ink-2: #bdb3a0;
+  --ink-3: #8f8674;
+  --ink-inverse: #14120d;
+  --brand: #d98b80;
+  --brand-hover: #e6a096;
+  --brand-ink: #efb5ac;
+  --brand-soft: #2e1f1c;
+  --brand-border: #4d322d;
+  --ai: #a99ae0;
+  --ai-ink: #c0b4ec;
+  --ai-soft: #221f33;
+  --ai-border: #3b3557;
+  --ok: #74b58c;
+  --ok-ink: #93c9a6;
+  --ok-soft: #17251c;
+  --ok-border: #2b452f;
+  --warn: #d5a559;
+  --warn-ink: #e5bd80;
+  --warn-soft: #2a2114;
+  --warn-border: #4a3a1d;
+  --danger: #e08d81;
+  --danger-ink: #eda79c;
+  --danger-soft: #2c1a17;
+  --danger-border: #4e2c27;
+  --calc: #a49a86;
+  --calc-soft: #241f19;
+  --calc-border: #3a342b;
+  --locked: #968c78;
+  --locked-soft: #201d17;
+  --locked-border: #34302a;
+  --shadow-1: none;
+  --shadow-2: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 22px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 18px 44px rgba(0, 0, 0, 0.6);
+  --ring: 0 0 0 3px rgba(217, 139, 128, 0.26);
+}
